@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Digital | Páginas Express que Vendem</title>
+  <meta name="description" content="Páginas digitais profissionais para transformar seu Instagram em uma máquina de vendas. Link na Bio Premium, Catálogo, Cardápio Digital e páginas prontas para WhatsApp." />
+
+  <style>
+    /* =========================
+       RESET + BASE
+    ========================== */
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", Helvetica, sans-serif;
+      background:#070A12;
+      color:#EAF0FF;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    ::selection{background:rgba(124,92,255,.35)}
+
+    /* =========================
+       THEME
+    ========================== */
+    :root{
+      --bg:#070A12;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.08);
+      --stroke:rgba(255,255,255,.12);
+      --text:#EAF0FF;
+      --muted:rgba(234,240,255,.72);
+      --muted2:rgba(234,240,255,.55);
+
+      --p1:#7C5CFF; /* roxo */
+      --p2:#00E1FF; /* ciano */
+      --p3:#00FF9A; /* verde neon */
+      --gold:#FFD36E;
+
+      --shadow: 0 18px 70px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1160px;
+    }
+
+    /* =========================
+       BACKGROUND FX
+    ========================== */
+    .bg{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,.20), transparent 60%),
+        radial-gradient(1000px 600px at 80% 30%, rgba(0,225,255,.16), transparent 60%),
+        radial-gradient(1200px 900px at 60% 90%, rgba(0,255,154,.10), transparent 60%),
+        linear-gradient(180deg, #050712 0%, #070A12 60%, #060916 100%);
+    }
+    .noise{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      opacity:.08;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+    }
+
+    /* =========================
+       LAYOUT
+    ========================== */
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .section{padding:72px 0}
+    .grid{display:grid;gap:18px}
+    .center{text-align:center}
+
+    /* =========================
+       NAV
+    ========================== */
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(12px);
+      background:rgba(7,10,18,.55);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav .inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px
+    }
+    .logo{
+      width:40px;height:40px;border-radius:12px;
+      background:
+        radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.35), transparent 55%),
+        linear-gradient(135deg, var(--p1), var(--p2));
+      box-shadow: 0 10px 40px rgba(124,92,255,.35);
+      border:1px solid rgba(255,255,255,.14);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute;inset:-40%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+      transform:rotate(25deg);
+      animation:shine 4.5s infinite;
+      opacity:.8;
+    }
+    @keyframes shine{
+      0%{transform:translateX(-60%) rotate(25deg)}
+      70%{transform:translateX(140%) rotate(25deg)}
+      100%{transform:translateX(140%) rotate(25deg)}
+    }
+    .brand strong{font-size:14px;letter-spacing:.4px}
+    .brand span{display:block;font-size:12px;color:var(--muted2)}
+
+    .navlinks{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+    }
+    .navlinks a{
+      font-size:12px;
+      color:var(--muted);
+      padding:9px 10px;
+      border-radius:999px;
+      transition:.2s;
+    }
+    .navlinks a:hover{
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+    }
+
+    /* =========================
+       BUTTONS
+    ========================== */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:700;
+      font-size:13px;
+      transition:transform .18s ease, background .2s ease, border .2s ease;
+      cursor:pointer;
+      user-select:none;
+      box-shadow: 0 12px 40px rgba(0,0,0,.22);
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+    .btn:active{transform:translateY(0px) scale(.99)}
+    .btn.primary{
+      border:0;
+      background:linear-gradient(135deg, var(--p1), var(--p2));
+      box-shadow: 0 18px 60px rgba(124,92,255,.28);
+    }
+    .btn.primary:hover{filter:saturate(1.15)}
+    .btn.green{
+      border:0;
+      background:linear-gradient(135deg, #00ff9a, #00e1ff);
+      color:#04110c;
+      box-shadow: 0 18px 60px rgba(0,255,154,.14);
+    }
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+    .hero{
+      padding:84px 0 40px;
+      position:relative;
+    }
+    .hero .cols{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media(max-width:960px){
+      .hero .cols{grid-template-columns:1fr}
+    }
+
+    .h1{
+      font-size:44px;
+      line-height:1.05;
+      letter-spacing:-1px;
+    }
+    @media(max-width:520px){
+      .h1{font-size:34px}
+    }
+    .grad{
+      background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(124,92,255,.95), rgba(0,225,255,.95));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .p{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.65;
+      max-width: 56ch;
+    }
+    .heroActions{
+      display:flex;gap:12px;flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .heroCard{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--radius2);
+      background:
+        radial-gradient(600px 240px at 20% 0%, rgba(124,92,255,.18), transparent 60%),
+        radial-gradient(600px 240px at 80% 40%, rgba(0,225,255,.16), transparent 60%),
+        rgba(255,255,255,.05);
+      box-shadow: var(--shadow);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      position:relative;
+      overflow:hidden;
+      min-height: 340px;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+      transform:skewX(-14deg);
+      left:-120%;
+      animation:scan 6s infinite;
+      opacity:.65;
+    }
+    @keyframes scan{
+      0%{left:-120%}
+      50%{left:120%}
+      100%{left:120%}
+    }
+    .miniTitle{
+      font-weight:800;
+      font-size:14px;
+      letter-spacing:.5px;
+      color:rgba(255,255,255,.85);
+    }
+    .pillRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(7,10,18,.35);
+      color:rgba(234,240,255,.86);
+      font-size:12px;
+    }
+    .pill i{
+      width:8px;height:8px;border-radius:999px;
+      background:linear-gradient(135deg,var(--p1),var(--p2));
+      box-shadow:0 0 0 3px rgba(124,92,255,.14);
+    }
+
+    .metricGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:16px;
+    }
+    .metric{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.20);
+    }
+    .metric strong{display:block;font-size:20px}
+    .metric span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+
+    /* =========================
+       CARDS
+    ========================== */
+    .card{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.05);
+      box-shadow: 0 14px 60px rgba(0,0,0,.26);
+      padding:18px;
+    }
+    .title{
+      font-size:26px;
+      letter-spacing:-.5px;
+      line-height:1.15;
+    }
+    .subtitle{
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.65;
+    }
+
+    /* =========================
+       SERVICES
+    ========================== */
+    .services{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+      margin-top:22px;
+    }
+    @media(max-width:960px){
+      .services{grid-template-columns:1fr}
+    }
+    .service{
+      position:relative;
+      overflow:hidden;
+      min-height: 220px;
+    }
+    .service:before{
+      content:"";
+      position:absolute;inset:-40%;
+      background:radial-gradient(circle at 30% 30%, rgba(124,92,255,.22), transparent 40%),
+                 radial-gradient(circle at 70% 40%, rgba(0,225,255,.18), transparent 42%);
+      filter: blur(0px);
+      transform: rotate(10deg);
+      opacity:.65;
+      pointer-events:none;
+    }
+    .service h3{font-size:16px}
+    .service p{margin-top:10px;color:var(--muted);line-height:1.6;font-size:14px}
+    .tagline{
+      display:flex;gap:8px;flex-wrap:wrap;margin-top:12px
+    }
+    .tag{
+      font-size:11px;
+      color:rgba(234,240,255,.80);
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.04);
+      padding:7px 10px;
+      border-radius:999px;
+    }
+    .service .actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+
+    /* =========================
+       PRICING
+    ========================== */
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+      margin-top:22px;
+    }
+    @media(max-width:960px){
+      .pricing{grid-template-columns:1fr}
+    }
+    .plan{
+      position:relative;
+      overflow:hidden;
+      padding:20px;
+    }
+    .plan.featured{
+      background:
+        radial-gradient(700px 260px at 30% 0%, rgba(0,255,154,.16), transparent 60%),
+        radial-gradient(700px 260px at 80% 30%, rgba(0,225,255,.16), transparent 60%),
+        rgba(255,255,255,.06);
+      border:1px solid rgba(0,255,154,.25);
+      transform: translateY(-6px);
+    }
+    .plan .kicker{
+      font-weight:900;
+      letter-spacing:.5px;
+      font-size:12px;
+      color:rgba(234,240,255,.85);
+      display:flex;gap:8px;align-items:center;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:linear-gradient(135deg,var(--p1),var(--p2));
+      box-shadow:0 0 0 4px rgba(124,92,255,.12);
+    }
+    .price{
+      margin-top:14px;
+      font-size:40px;
+      font-weight:900;
+      letter-spacing:-1px;
+    }
+    .price small{
+      font-size:14px;color:var(--muted);font-weight:800
+    }
+    .list{
+      margin-top:14px;
+      display:grid;
+      gap:10px;
+    }
+    .li{
+      display:flex;
+      gap:10px;
+      color:rgba(234,240,255,.86);
+      font-size:13px;
+      line-height:1.5;
+    }
+    .check{
+      width:18px;height:18px;border-radius:6px;
+      background:rgba(0,255,154,.16);
+      border:1px solid rgba(0,255,154,.35);
+      display:inline-flex;align-items:center;justify-content:center;
+      flex:0 0 auto;
+      margin-top:1px;
+    }
+    .check svg{width:12px;height:12px}
+
+    /* =========================
+       TESTIMONIALS + FAQ
+    ========================== */
+    .two{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:16px;
+      margin-top:22px;
+    }
+    @media(max-width:960px){
+      .two{grid-template-columns:1fr}
+    }
+    .quote{
+      padding:18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.22);
+      position:relative;
+      overflow:hidden;
+    }
+    .quote:before{
+      content:"“";
+      position:absolute;
+      font-size:80px;
+      top:-18px;
+      left:14px;
+      color:rgba(255,255,255,.08);
+      font-weight:900;
+    }
+    .quote p{color:rgba(234,240,255,.86);line-height:1.7;font-size:14px;margin-top:22px}
+    .quote strong{display:block;margin-top:12px;font-size:13px}
+    .quote span{display:block;color:var(--muted2);font-size:12px;margin-top:4px}
+
+    details{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      border-radius:16px;
+      padding:14px 14px;
+    }
+    details+details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      list-style:none;
+      font-weight:900;
+      font-size:13px;
+      color:rgba(234,240,255,.88);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+    }
+    summary::-webkit-details-marker{display:none}
+    .faq p{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.7}
+
+    /* =========================
+       CTA
+    ========================== */
+    .cta{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 26px;
+      background:
+        radial-gradient(700px 260px at 20% 10%, rgba(124,92,255,.20), transparent 55%),
+        radial-gradient(700px 260px at 70% 40%, rgba(0,225,255,.18), transparent 55%),
+        rgba(255,255,255,.05);
+      padding:26px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:center;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    @media(max-width:960px){
+      .cta{grid-template-columns:1fr;text-align:center}
+      .cta .right{justify-content:center}
+    }
+    .cta h3{font-size:20px}
+    .cta p{margin-top:10px;color:var(--muted);line-height:1.7}
+    .cta .right{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+    /* =========================
+       FLOATING WHATSAPP
+    ========================== */
+    .floating{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:100;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-end;
+    }
+    .floatHint{
+      font-size:12px;
+      color:rgba(234,240,255,.78);
+      background:rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.10);
+      padding:8px 10px;
+      border-radius:999px;
+      backdrop-filter: blur(12px);
+    }
+
+    /* =========================
+       ANIMATIONS ON SCROLL
+    ========================== */
+    .reveal{opacity:0;transform:translateY(12px);transition: .7s ease}
+    .reveal.show{opacity:1;transform:translateY(0)}
+    .muted{color:var(--muted)}
+    .tiny{font-size:12px;color:var(--muted2)}
+    .line{
+      margin-top:18px;
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="noise"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <div class="wrap">
+      <div class="inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <strong id="brandName">Studio Digital</strong>
+            <span>Páginas Express • WhatsApp • Conversão</span>
+          </div>
+        </div>
+
+        <nav class="navlinks">
+          <a href="#servicos">Serviços</a>
+          <a href="#pacotes">Pacotes</a>
+          <a href="#provas">Resultados</a>
+          <a href="#faq">FAQ</a>
+          <a class="btn primary" id="btnNavWpp" href="#">Fechar no WhatsApp</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="cols">
+
+          <div class="reveal">
+            <div class="badge">
+              ⚡ Entrega rápida • 🎯 Foco em vendas • ✅ Design Premium
+            </div>
+
+            <h1 class="h1" style="margin-top:14px">
+              Transformo seu <span class="grad">Instagram</span> em uma <span class="grad">máquina de clientes</span>.
+            </h1>
+
+            <p class="p">
+              Você não precisa de “site gigante”. Você precisa de uma página bonita, rápida e persuasiva,
+              feita pra <b>fazer a pessoa clicar no WhatsApp e comprar</b>.
+            </p>
+
+            <div class="heroActions">
+              <a class="btn green" id="btnHeroWpp" href="#">Quero vender mais (WhatsApp)</a>
+              <a class="btn" href="#pacotes">Ver pacotes</a>
+              <span class="tiny" style="display:flex;align-items:center;gap:8px;margin-left:6px">
+                🔒 Atendimento humano • Sem enrolação
+              </span>
+            </div>
+
+            <div class="line"></div>
+
+            <div class="pillRow" style="margin-top:16px">
+              <span class="pill"><i></i> Link na Bio Premium</span>
+              <span class="pill"><i></i> Cartão Digital + QR Code</span>
+              <span class="pill"><i></i> Catálogo / Cardápio Digital</span>
+              <span class="pill"><i></i> Página de Promoção</span>
+              <span class="pill"><i></i> Página de Orçamento</span>
+              <span class="pill"><i></i> Agendamento (planilha)</span>
+            </div>
+          </div>
+
+          <aside class="heroCard reveal">
+            <div>
+              <div class="miniTitle">O que você recebe</div>
+              <div class="pillRow" style="margin-top:12px">
+                <span class="pill"><i></i> Design que impressiona</span>
+                <span class="pill"><i></i> Botões de WhatsApp</span>
+                <span class="pill"><i></i> Mensagem pronta</span>
+                <span class="pill"><i></i> Entrega rápida</span>
+              </div>
+
+              <div class="metricGrid">
+                <div class="metric">
+                  <strong>+ cliques</strong>
+                  <span>mais WhatsApp, mais vendas</span>
+                </div>
+                <div class="metric">
+                  <strong>+ confiança</strong>
+                  <span>visual profissional premium</span>
+                </div>
+                <div class="metric">
+                  <strong>+ velocidade</strong>
+                  <span>leve, abre rápido</span>
+                </div>
+                <div class="metric">
+                  <strong>+ conversão</strong>
+                  <span>texto persuasivo pronto</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px">
+              <div class="miniTitle">Bônus (grátis)</div>
+              <p style="margin-top:8px;color:var(--muted);font-size:13px;line-height:1.7">
+                ✅ Ajuste de bio + nome + CTA do Instagram<br/>
+                ✅ 1 banner profissional para capa<br/>
+                ✅ Setup grátis no GitHub Pages
+              </p>
+
+              <div class="heroActions" style="margin-top:14px">
+                <a class="btn primary" id="btnHero2Wpp" href="#">Quero meu link pronto</a>
+              </div>
+              <p class="tiny" style="margin-top:10px">
+                *Se você não amar o resultado, eu ajusto até ficar perfeito.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="section" id="servicos">
+      <div class="wrap">
+        <div class="card reveal center">
+          <h2 class="title">Serviços digitais feitos para vender</h2>
+          <p class="subtitle">
+            Escolha o serviço ideal — todos com botão direto pro WhatsApp e layout premium.
+          </p>
+        </div>
+
+        <div class="services">
+          <article class="card service reveal">
+            <h3>🔥 Link na Bio Premium (Instagram)</h3>
+            <p>
+              A página perfeita pra colocar no seu Instagram. Organiza seus links e transforma visita em cliente.
+            </p>
+            <div class="tagline">
+              <span class="tag">WhatsApp com mensagem pronta</span>
+              <span class="tag">Depoimentos</span>
+              <span class="tag">Serviços / Preços</span>
+            </div>
+            <div class="actions">
+              <a class="btn primary wpp" data-product="Link na Bio Premium" href="#">Quero esse</a>
+              <a class="btn" href="#pacotes">Ver pacotes</a>
+            </div>
+          </article>
+
+          <article class="card service reveal">
+            <h3>💳 Cartão Digital (Link + QR Code)</h3>
+            <p>
+              Um cartão moderno e elegante. Perfeito pra colocar em stories, imprimir e usar em panfleto.
+            </p>
+            <div class="tagline">
+              <span class="tag">QR Code</span>
+              <span class="tag">Localização</span>
+              <span class="tag">Botões inteligentes</span>
+            </div>
+            <div class="actions">
+              <a class="btn primary wpp" data-product="Cartão Digital + QR Code" href="#">Quero esse</a>
+              <a class="btn" href="#pacotes">Ver pacotes</a>
+            </div>
+          </article>
+
+          <article class="card service reveal">
+            <h3>🍔 Cardápio / Catálogo Digital</h3>
+            <p>
+              Mostre seus produtos/serviços com fotos, preços e botões de pedido no WhatsApp. Simples e irresistível.
+            </p>
+            <div class="tagline">
+              <span class="tag">Fotos + preços</span>
+              <span class="tag">Pedido rápido</span>
+              <span class="tag">Oferta da semana</span>
+            </div>
+            <div class="actions">
+              <a class="btn primary wpp" data-product="Cardápio/Catálogo Digital" href="#">Quero esse</a>
+              <a class="btn" href="#pacotes">Ver pacotes</a>
+            </div>
+          </article>
+
+          <article class="card service reveal">
+            <h3>⚡ Página de Promoção / Oferta</h3>
+            <p>
+              Venda rápido com urgência: destaque da semana, promoções, combos e CTA direto.
+            </p>
+            <div class="tagline">
+              <span class="tag">Contador (opcional)</span>
+              <span class="tag">CTA forte</span>
+              <span class="tag">Conversão</span>
+            </div>
+            <div class="actions">
+              <a class="btn primary wpp" data-product="Página de Promoção/Oferta" href="#">Quero esse</a>
+              <a class="btn" href="#pacotes">Ver pacotes</a>
+            </div>
+          </article>
+
+          <article class="card service reveal">
+            <h3>🧾 Página de Orçamento (WhatsApp)</h3>
+            <p>
+              A pessoa escolhe e clica: o WhatsApp abre com tudo preenchido. Menos conversa, mais fechamento.
+            </p>
+            <div class="tagline">
+              <span class="tag">Mensagem automática</span>
+              <span class="tag">Gatilhos de compra</span>
+              <span class="tag">Profissional</span>
+            </div>
+            <div class="actions">
+              <a class="btn primary wpp" data-product="Página de Orçamento no WhatsApp" href="#">Quero esse</a>
+              <a class="btn" href="#pacotes">Ver pacotes</a>
+            </div>
+          </article>
+
+          <article class="card service reveal">
+            <h3>📅 Agendamento Simples (Planilha)</h3>
+            <p>
+              Ideal pra manicures, salão, barbearia e serviços em geral: formulário + planilha + confirmação.
+            </p>
+            <div class="tagline">
+              <span class="tag">Google Sheets</span>
+              <span class="tag">Organização</span>
+              <span class="tag">Entrega rápida</span>
+            </div>
+            <div class="actions">
+              <a class="btn primary wpp" data-product="Agendamento com Planilha" href="#">Quero esse</a>
+              <a class="btn" href="#pacotes">Ver pacotes</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="section" id="pacotes">
+      <div class="wrap">
+        <div class="card reveal center">
+          <h2 class="title">Pacotes prontos (sem dor de cabeça)</h2>
+          <p class="subtitle">Escolha um pacote e eu entrego seu link pronto pra você vender ainda hoje.</p>
+        </div>
+
+        <div class="pricing">
+          <article class="card plan reveal">
+            <div class="kicker"><span class="dot"></span> Starter</div>
+            <div class="price">R$ 97 <small>/ entrega rápida</small></div>
+            <div class="list">
+              <div class="li"><span class="check">${check()}</span> 1 página premium (Link na Bio ou Cartão Digital)</div>
+              <div class="li"><span class="check">${check()}</span> Botões WhatsApp com mensagem pronta</div>
+              <div class="li"><span class="check">${check()}</span> Ajuste de cores + identidade</div>
+              <div class="li"><span class="check">${check()}</span> Setup no GitHub Pages</div>
+            </div>
+            <div class="heroActions" style="margin-top:16px">
+              <a class="btn primary wpp" data-product="Pacote Starter (R$97)" href="#">Fechar agora</a>
+            </div>
+            <p class="tiny" style="margin-top:10px">Ideal pra começar e já vender mais.</p>
+          </article>
+
+          <article class="card plan featured reveal">
+            <div class="kicker"><span class="dot"></span> Pro (Mais vendido)</div>
+            <div class="price">R$ 179 <small>/ melhor conversão</small></div>
+            <div class="list">
+              <div class="li"><span class="check">${check()}</span> Link na Bio Premium + seções completas</div>
+              <div class="li"><span class="check">${check()}</span> Depoimentos + prova social</div>
+              <div class="li"><span class="check">${check()}</span> Banner capa + ícones</div>
+              <div class="li"><span class="check">${check()}</span> 2 revisões inclusas</div>
+            </div>
+            <div class="heroActions" style="margin-top:16px">
+              <a class="btn green wpp" data-product="Pacote PRO (R$179)" href="#">Quero o PRO</a>
+            </div>
+            <p class="tiny" style="margin-top:10px">Perfeito pra transformar cliques em vendas.</p>
+          </article>
+
+          <article class="card plan reveal">
+            <div class="kicker"><span class="dot"></span> Ultra</div>
+            <div class="price">R$ 299 <small>/ automação</small></div>
+            <div class="list">
+              <div class="li"><span class="check">${check()}</span> Tudo do PRO</div>
+              <div class="li"><span class="check">${check()}</span> Catálogo ou Cardápio Digital</div>
+              <div class="li"><span class="check">${check()}</span> Agendamento/Planilha (opcional)</div>
+              <div class="li"><span class="check">${check()}</span> Prioridade na entrega</div>
+            </div>
+            <div class="heroActions" style="margin-top:16px">
+              <a class="btn primary wpp" data-product="Pacote ULTRA (R$299)" href="#">Fechar Ultra</a>
+            </div>
+            <p class="tiny" style="margin-top:10px">Pra quem quer vender em nível profissional.</p>
+          </article>
+        </div>
+
+        <div class="card reveal" style="margin-top:16px">
+          <strong style="font-size:14px">⚡ Entrega express</strong>
+          <p class="subtitle" style="margin-top:8px">
+            Precisa urgente? Eu faço entrega rápida e deixo tudo pronto para você postar hoje.
+            <br><b>Taxa de urgência:</b> + R$ 50 (2h a 6h)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROOF ================= -->
+    <section class="section" id="provas">
+      <div class="wrap">
+        <div class="card reveal center">
+          <h2 class="title">O que muda quando seu perfil fica profissional</h2>
+          <p class="subtitle">Você não precisa falar muito: a página convence por você.</p>
+        </div>
+
+        <div class="two">
+          <div class="card reveal">
+            <h3 style="font-size:16px">✅ Resultado real (na prática)</h3>
+            <p class="subtitle">
+              Quando o cliente bate o olho e vê organização, clareza e botão direto de compra,
+              ele pensa: <b>“essa pessoa é séria”</b>.
+              <br><br>
+              Meu trabalho é fazer a sua página parecer:
+              <b>profissional, grande e confiável</b> — mesmo você sendo pequeno ainda.
+            </p>
+
+            <div class="line"></div>
+
+            <div class="pillRow" style="margin-top:14px">
+              <span class="pill"><i></i> Design Premium</span>
+              <span class="pill"><i></i> Copy persuasiva</span>
+              <span class="pill"><i></i> Call-to-action</span>
+              <span class="pill"><i></i> Conversão</span>
+            </div>
+
+            <div class="heroActions" style="margin-top:16px">
+              <a class="btn green wpp" data-product="Quero uma página que vende" href="#">Quero uma página que vende</a>
+              <a class="btn" href="#faq">Ver dúvidas</a>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="quote reveal">
+              <p>
+                “Depois que coloquei a página no Instagram, o WhatsApp começou a chamar bem mais.
+                A galera chega já pedindo orçamento.”
+              </p>
+              <strong>Cliente (exemplo)</strong>
+              <span>Prestador de serviço</span>
+            </div>
+
+            <div class="quote reveal">
+              <p>
+                “Ficou lindo demais. Parece página de empresa grande. Valeu cada centavo.”
+              </p>
+              <strong>Cliente (exemplo)</strong>
+              <span>Loja / delivery</span>
+            </div>
+
+            <div class="quote reveal">
+              <p>
+                “O melhor é que ficou tudo fácil: preço, botões, localização. Só clicou e comprou.”
+              </p>
+              <strong>Cliente (exemplo)</strong>
+              <span>Profissional autônomo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta reveal" style="margin-top:16px">
+          <div>
+            <h3>💎 Quer que eu monte sua página HOJE?</h3>
+            <p>
+              Me chama no WhatsApp e já me diz seu nicho (manicure, delivery, loja, técnico, etc).  
+              Eu te envio modelos e a gente fecha rápido.
+            </p>
+          </div>
+          <div class="right">
+            <a class="btn green wpp" data-product="Quero fechar hoje" href="#">Fechar no WhatsApp</a>
+            <a class="btn primary" href="#pacotes">Ver pacotes</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="card reveal center">
+          <h2 class="title">Dúvidas rápidas (respostas diretas)</h2>
+          <p class="subtitle">Sem enrolação — do jeito que você gosta.</p>
+        </div>
+
+        <div class="two">
+          <div class="card reveal faq">
+            <details open>
+              <summary>Quanto tempo demora pra ficar pronto? <span class="muted">+</span></summary>
+              <p>Normalmente em <b>24 horas</b>. Se for urgente, dá pra fazer em poucas horas com taxa express.</p>
+            </details>
+
+            <details>
+              <summary>Vai funcionar no celular? <span class="muted">+</span></summary>
+              <p>Sim. A página é <b>100% responsiva</b> e otimizada pra abrir muito rápido.</p>
+            </details>
+
+            <details>
+              <summary>Vocês colocam botão pro WhatsApp? <span class="muted">+</span></summary>
+              <p>Sim. E eu já configuro com <b>mensagem pronta</b> pra facilitar o fechamento da venda.</p>
+            </details>
+
+            <details>
+              <summary>Eu vou conseguir colocar no ar? <span class="muted">+</span></summary>
+              <p>Sim. Eu faço o setup no <b>GitHub Pages</b> e te mando o link pronto.</p>
+            </details>
+
+            <details>
+              <summary>Se eu quiser mudar algo depois? <span class="muted">+</span></summary>
+              <p>Nos pacotes PRO e ULTRA você tem revisões inclusas. Depois posso fazer ajustes com valor simbólico.</p>
+            </details>
+          </div>
+
+          <div class="card reveal">
+            <h3 style="font-size:16px">✅ Garantia de satisfação</h3>
+            <p class="subtitle">
+              Eu só considero entregue quando você olhar e falar:
+              <b>“caramba, ficou profissional demais!”</b>
+              <br><br>
+              Se precisar ajustar textos, cores, ordem das seções e botões, eu ajusto.
+            </p>
+
+            <div class="line"></div>
+
+            <h3 style="margin-top:16px;font-size:16px">📌 O que preciso de você</h3>
+            <p class="subtitle">
+              1) Nome / marca<br>
+              2) Seu WhatsApp<br>
+              3) Serviços / preços (se tiver)<br>
+              4) 4 fotos (pode ser do celular)<br>
+              5) Seu Instagram (pra seguir o estilo)
+            </p>
+
+            <div class="heroActions" style="margin-top:16px">
+              <a class="btn green wpp" data-product="Vou mandar os dados agora" href="#">Vou mandar os dados agora</a>
+              <a class="btn primary" href="#servicos">Ver serviços</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="section" style="padding-top:34px">
+      <div class="wrap">
+        <div class="card reveal center">
+          <h3 style="font-size:18px">Pronto pra deixar seu digital com cara de empresa grande?</h3>
+          <p class="subtitle">Clique no WhatsApp e fecha comigo agora.</p>
+          <div class="heroActions" style="justify-content:center;margin-top:14px">
+            <a class="btn green wpp" data-product="Quero começar agora" href="#">Fechar no WhatsApp</a>
+            <a class="btn" href="#pacotes">Ver pacotes</a>
+          </div>
+          <p class="tiny" style="margin-top:16px">
+            © <span id="year"></span> <span id="brandFoot">Studio Digital</span> • Todos os direitos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating WhatsApp -->
+  <div class="floating">
+    <div class="floatHint">⚡ Respondo rápido no WhatsApp</div>
+    <a class="btn green wpp" data-product="Atendimento rápido" href="#" aria-label="WhatsApp">
+      💬 WhatsApp
+    </a>
+  </div>
+
+  <script>
+    // =============================
+    // CONFIG: troque aqui
+    // =============================
+    const BRAND_NAME = "Studio Digital";  // <-- Troque pelo nome da sua marca
+    const WHATSAPP_NUMBER = "5598999999999"; // <-- Troque aqui (ex: 5598992024194)
+
+    // Mensagem base (copy de venda)
+    const BASE_TEXT = `Oi! Vim pela sua página e quero um serviço digital profissional.
+Quero transformar meu Instagram em uma máquina de vendas. ✅`;
+
+    // Apply brand name
+    document.getElementById("brandName").textContent = BRAND_NAME;
+    document.getElementById("brandFoot").textContent = BRAND_NAME;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Create WhatsApp link
+    function makeWppLink(product){
+      const text = `${BASE_TEXT}
+
+Serviço de interesse: ${product}
+
+Pode me enviar os modelos e valores?`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    // Attach to buttons
+    const allWpp = document.querySelectorAll(".wpp");
+    allWpp.forEach(btn => {
+      const product = btn.getAttribute("data-product") || "Quero mais informações";
+      btn.setAttribute("href", makeWppLink(product));
+      btn.setAttribute("target","_blank");
+      btn.setAttribute("rel","noopener");
+    });
+
+    // Top nav and hero buttons
+    document.getElementById("btnNavWpp").href = makeWppLink("Atendimento / Orçamento");
+    document.getElementById("btnNavWpp").target="_blank";
+
+    document.getElementById("btnHeroWpp").href = makeWppLink("Quero vender mais");
+    document.getElementById("btnHeroWpp").target="_blank";
+
+    document.getElementById("btnHero2Wpp").href = makeWppLink("Quero meu link pronto");
+    document.getElementById("btnHero2Wpp").target="_blank";
+    document.getElementById("btnHero2Wpp").rel="noopener";
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add("show");
+      })
+    },{threshold:.12});
+
+    document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+    // helper svg check
+    function check(){
+      return `
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5" stroke="rgba(0,255,154,.95)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>`;
+    }
+
+    // Inject check icons
+    document.querySelectorAll(".check").forEach(el=>{
+      el.innerHTML = check();
+    });
+  </script>
+</body>
+</html>
